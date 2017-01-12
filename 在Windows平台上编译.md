@@ -1,7 +1,12 @@
-# 在Windows平台上编译
+# 在 Windows 平台上编译
 ## 要求
-要在Windows平台上进行编译，需要用到以下软件：
+要在 Windows 平台上进行编译，需要用到以下软件：
 - Visual C++，[Visual Studio 社区版](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)（推荐），从最低2013版（12.0）到最高2015版（14.0）。请确保阅读接下来安装 Visual Studio 的说明，否则您有可能需要重新运行/下载来进行安装。
 - [Python 2.7+](https://www.python.org/downloads/) （3.0版本还未测试）。建议使用32位版本。
 - [Pywin32 Python Extension](https://sourceforge.net/projects/pywin32/files/pywin32/) 用于并行创建（能极大提高创建速度）。
 - [Scons](http://www.scons.org/) 创建系统。
+
+## 设置 Scons
+Python 会在 path 中添加解释器。它通常会安装在 `C:\Python` （或者 `C:\Python[Version]`）。Scons 安装在 Python 里面并提供名为 “scons.bat” 的命令行文件。这个文件的位置可以添加到 path，也可以拷贝到 `C:\Python` ，与可执行解释器放在一起。
+
+为了检查你是都正确地安装了 Python 和 Scons，你可以在 Windows 控制台中（cmd.exe）输入 `python --version` 和 `scons --version`。
