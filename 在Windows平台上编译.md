@@ -7,6 +7,6 @@
 - [Scons](http://www.scons.org/) 创建系统。
 
 ## 设置 Scons
-Python 会在 path 中添加解释器。它通常会安装在 `C:\Python` （或者 `C:\Python[Version]`）。Scons 安装在 Python 里面并提供名为 “scons.bat” 的命令行文件。这个文件的位置可以添加到 path，也可以拷贝到 `C:\Python` ，与可执行解释器放在一起。
+  Python 会在 path 中添加解释器。它通常会安装在 `C:\Python` （或者 `C:\Python[Version]`）。Scons 安装在 Python 里面并提供名为 “scons.bat” 的命令行文件。这个文件的位置可以添加到 path，也可以拷贝到 `C:\Python` ，与可执行解释器放在一起。
 
-为了检查你是都正确地安装了 Python 和 Scons，你可以在 Windows 控制台中（cmd.exe）输入 `python --version` 和 `scons --version`。
+  为了检查你是都正确地安装了 Python 和 Scons，你可以在 Windows 控制台中（cmd.exe）输入 `python --version` 和 `scons --version`。
