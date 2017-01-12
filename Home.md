@@ -2,11 +2,11 @@
 ### 教程
 - 编译
     - [[创建系统介绍|创建系统介绍]]
-    - [[在 Windows 平台上编译|在 Windows 平台上编译]]
-        - [[要求|在 Windows 平台上编译#要求]]
-        - [[设置 Scons|在 Windows 平台上编译#设置 scons]]
-        - [[设置 Pywin32|在 Windows 平台上编译#设置 pywin32]]
-        - [[Visual Studio 安装说明|在 Windows 平台上编译#visual studio 安装说明]]
+    - [[编译 Windows 版本|编译 Windows 版本]]
+        - [[要求|编译 Windows 版本#要求]]
+        - [[设置 Scons|编译 Windows 版本#设置 scons]]
+        - [[设置 Pywin32|编译 Windows 版本#设置 pywin32]]
+        - [[Visual Studio 安装说明|编译 Windows 版本#visual studio 安装说明]]
     - [[在 X11（Linux，*BSD）平台上编译|在 X11（Linux，*BSD）平台上编译]]
     - [[在 OSX 平台上编译|在 OSX 平台上编译]]
     - [[在 iOS 平台上编译|在 iOS 平台上编译]]
