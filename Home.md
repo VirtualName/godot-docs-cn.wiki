@@ -1,1 +1,1 @@
-Welcome to the godot-docs-cn wiki!
+# Godot 中文文档
