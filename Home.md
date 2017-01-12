@@ -15,6 +15,7 @@
     - [[在 Universal Windows Platform 平台上编译|在 Universal Windows Platform 平台上编译]]
     - [[在 Web 平台上编译|在 Web 平台上编译]]
     - [[批量创建输出模板|批量创建输出模板]]
+    - [[IDE 配置|IDE 配置]]
 
 ### 参考
 ### 交流
