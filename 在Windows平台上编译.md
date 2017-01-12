@@ -14,7 +14,7 @@ Python 会在 path 中添加解释器。它通常会安装在 `C:\Python` （或
 如果上面的指令不能正确执行，请确保你已经将安装后的 Python 添加到环境变量的 PATH 中，然后再次检查。
 
 ## 设置 Pywin32
-Pywin32 用于在多核处理器下进行 -j（平行）创建的工具（使用32位的 Python 的情况下）。开始创建时，如果 Scons 在解析 SConstruct 创建指令中报出关于 Pywin32 的警告，你需要确保在 [Sourceforge网站](https://sourceforge.net/projects/pywin32/files/pywin32/) 获取的 Pywin32 版本与你所安装的 Python 版本对应。
+Pywin32 用于在多核处理器下进行 -j（并行）创建的工具（使用32位的 Python 的情况下）。开始创建时，如果 Scons 在解析 SConstruct 创建指令中报出关于 Pywin32 的警告，你需要确保在 [Sourceforge网站](https://sourceforge.net/projects/pywin32/files/pywin32/) 获取的 Pywin32 版本与你所安装的 Python 版本对应。
 
 Amd64 版本的 Pywin32 （如 “pywin32-220.win-amd64-py2.7.exe”）对应64位的 Python。改变 py 后面的数字对应来获得与你所安装Python的版本对应的安装包（可以用上面提到的 `python --version` 来获得版本号）。
 
