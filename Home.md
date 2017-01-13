@@ -10,6 +10,7 @@
         - [[下载 Godot 源码|编译 Windows 版本#下载 godot 源码]]
         - [[编译|编译 Windows 版本#编译]]
             - [[关于 Developer/Tools Command Prompts 和 Visual C++ 编译器|编译 Windows 版本#关于 developertools command prompts 和 visual c 编译器]]
+            - [[运行 Scons|编译 Windows 版本#运行 scons]]
     - [[在 X11（Linux，*BSD）平台上编译|在 X11（Linux，*BSD）平台上编译]]
     - [[在 OSX 平台上编译|在 OSX 平台上编译]]
     - [[在 iOS 平台上编译|在 iOS 平台上编译]]
