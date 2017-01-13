@@ -60,5 +60,16 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual S
 
 **Developer Command Prompt** 会使用32位的 C++ 编译器创建32位版本的 Godot。
 
-使用 **Native Tools Prompt**（上面提到的）时，则会用32位的 cl.exe 来编译32位版本 Godot（x86 Native Tools Command Prompt），用63位的 cl.exe 来编译64位版本 Godot（x64 Native Tools Command Prompt）。
+使用 **Native Tools Prompt**（上面提到的）时，则会用32位的 cl.exe 来编译32位版本的程序（x86 Native Tools Command Prompt），用64位的 cl.exe 来编译64位版本的程序（x64 Native Tools Command Prompt）。
 
+使用 **Cross Tools Prompt**时，则会用一种版本（例如32位）的 cl.exe 来编译另一种版本（64位）的程序（x86 Native Tools Command Prompt），用64位的 cl.exe 来编译64位版本 Godot（x64 Native Tools Command Prompt）。你可能知道，32位版本的 Windows 系统是不能运行64位版本程序的，但有可能你还是需要编译64位版本。
+
+比如：
+- “VS2013 x64 Cross Tools Command Prompt” 会用32位版本的 cl.exe 编译出64位版本的应用。
+- “VS2013 x86 Cross Tools Command Prompt” 会用64位版本的 cl.exe 编译出32位版本的应用，这个在需要运行在32位版本 Windosws 时非常有用。
+
+在64位版本的 Windows 上，你可以运行上面所有的命令符和编译器（cl.exe）,这是因为64位版本 Windows 可以运行32位版本的应用。32位版本的 Windows 不能运行64位程序，所以甚至 Visual Studio 安装程序都不会安装上面提到的部分命令符快捷方式。
+
+你需要选择 **Developer Console** 和正确的 **Tools Prompt** 来创建正确版本的 Godot。如果你不能确定 Cross Compile Prompts 是如何工作的，那么就只使用 Native Prompts。
+
+### Running SCons
