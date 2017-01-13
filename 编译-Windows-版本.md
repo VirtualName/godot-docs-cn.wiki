@@ -74,7 +74,7 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual S
 
 ### 运行 SCons
 当你打开 **Developer Console/Tools Console Prompt** ，进入 Godot 引擎源码的根目录，并输入：
-```
+```shell
 C:\godot> scons platform=windows
 ```
 提示：如果你已经安装了 “Pywin32 Python Extension”，你就可以在 Scons 添加 -j 命令来进行并行创建，命令如下：
