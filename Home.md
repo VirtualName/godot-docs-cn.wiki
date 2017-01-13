@@ -2,7 +2,7 @@
 ### 教程
 - 编译
     - [[创建系统介绍|创建系统介绍]]
-    - [[编译 Windows 版本|编译 Windows 版本]]
+    - [[编译 Windows 版本]]
         - [[要求|编译 Windows 版本#1_1]]
         - [[设置 Scons|编译 Windows 版本#设置 scons]]
         - [[设置 Pywin32|编译 Windows 版本#设置 pywin32]]
