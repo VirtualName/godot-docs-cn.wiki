@@ -60,5 +60,5 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual S
 
 **Developer Command Prompt** 会使用32位的 C++ 编译器创建32位版本的 Godot。
 
-使用 **Native Tools** 提示符（上面提到的）时，则会用32位的 cl.exe 来编译32位版本 Godot（x86 Native Tools Command Prompt），用63位的 cl.exe 来编译64位版本 Godot（x64 Native Tools Command Prompt）。
+使用 **Native Tools Prompt**（上面提到的）时，则会用32位的 cl.exe 来编译32位版本 Godot（x86 Native Tools Command Prompt），用63位的 cl.exe 来编译64位版本 Godot（x64 Native Tools Command Prompt）。
 
