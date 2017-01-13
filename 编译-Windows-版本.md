@@ -1,5 +1,5 @@
-<h1 id="1">编译 Windows 版本</h1>
-<h2 id="1_1">要求</h2>
+# 编译 Windows 版本
+## [要求](#1-1)
 要编译 Windows 版本，需要用到以下软件：
 - Visual C++，[Visual Studio 社区版](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)（推荐），从最低2013版（12.0）到最高2015版（14.0）。**请确保阅读接下来安装 Visual Studio 的说明，否则您有可能需要重新运行/下载来进行安装。**
 - [Python 2.7+](https://www.python.org/downloads/) （3.0版本还未测试）。建议使用32位版本。
