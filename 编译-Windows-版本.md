@@ -50,4 +50,4 @@ Visual Studio 似乎有时候没有创建上面提到的快捷键，这时候你
 
 如果你没有找到上面提到的快捷键，章节 “提示符是如何工作的” 将会解释如何创建这些提示符。
 
-## 关于 Developer/Tools Command Prompts 和 Visual C++ 编译器
+### 关于 Developer/Tools Command Prompts 和 Visual C++ 编译器
