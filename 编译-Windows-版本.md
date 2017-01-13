@@ -68,7 +68,7 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual S
 - “VS2013 x64 Cross Tools Command Prompt” 会用32位版本的 cl.exe 编译出64位版本的应用。
 - “VS2013 x86 Cross Tools Command Prompt” 会用64位版本的 cl.exe 编译出32位版本的应用，这个在程序需要运行在32位 Windosws 时非常有用。
 
-在64位版本的 Windows 上，你可以运行上面所有的命令符和编译器（cl.exe）,这是因为64位版本 Windows 可以运行32位版本的应用。32位版本的 Windows 不能运行64位程序，所以甚至 Visual Studio 安装程序都不会安装上面提到的部分命令符快捷方式。
+在64位版本的 Windows 上，你可以运行上面所有的提示符和编译器（cl.exe）,这是因为64位版本 Windows 可以运行32位版本的应用。32位版本的 Windows 不能运行64位程序，所以甚至 Visual Studio 安装程序都不会安装上面提到的部分提示符快捷方式。
 
 你需要选择 **Developer Console** 和正确的 **Tools Prompt** 来创建正确版本的 Godot。如果你不能确定 Cross Compile Prompts 是如何工作的，那么就只使用 Native Prompts。
 
@@ -77,3 +77,12 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual S
 ```
 C:\godot> scons platform=windows
 ```
+提示：如果你已经安装了 “Pywin32 Python Extension”，你就可以在 Scons 添加 -j 命令来进行并行创建，命令如下：
+```
+C:\godot> scons -j6 platform=windows
+```
+通常上讲，如果不是只有一两个，你至少可以设置和你电脑CPU内核数量相同的线程来编译 Godot，我的CPU是4核的，使用的是 -j6（6个线程），当然每台电脑的CPU花销不尽相同。总是，如果你已经安装好 “Pywin32 Python Extension”，你就可以在Scons中使用 -j 选项。
+
+如果进行顺利，编译结果将会被放在 `C:\godot\bin\`，文件名为 `godot.windows.tools.32.exe` 或者 `godot.windows.tools.64.exe`。Scons 会自动检测编译器版本创建对应版本的程序。
+
+### 提示符真正所做的事情
