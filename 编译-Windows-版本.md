@@ -1,6 +1,6 @@
-# 在 Windows 平台上编译
+# 编译 Windows 版本
 ## 要求
-要在 Windows 平台上进行编译，需要用到以下软件：
+要编译 Windows 版本，需要用到以下软件：
 - Visual C++，[Visual Studio 社区版](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)（推荐），从最低2013版（12.0）到最高2015版（14.0）。**请确保阅读接下来安装 Visual Studio 的说明，否则您有可能需要重新运行/下载来进行安装。**
 - [Python 2.7+](https://www.python.org/downloads/) （3.0版本还未测试）。建议使用32位版本。
 - [Pywin32 Python Extension](https://sourceforge.net/projects/pywin32/files/pywin32/) 用于并行创建（能极大提高创建速度）。
@@ -24,3 +24,31 @@ Amd64 版本的 Pywin32 （如 “pywin32-220.win-amd64-py2.7.exe”）对应64�
 如果你已经不小心用了**标准（Typical）**模式进行安装，请重新运行你在网上下载的VS安装程序，他会显示一个**修改（Modify）模式**的按钮。如果你运行的是控制面板卸载程序中的程序，那么它只会显示一个修复按钮，这无法处理你上面出现的问题。
 
 如果你使用的是 Express 版本的 VS 程序，请确保你的 VS 可以编译 **\*C++, Desktop***
+
+## 下载 Godot 源码
+[Godot](https://github.com/godotengine/godot) 源码托管于 GitHub 上。建议使用 [Git](https://git-scm.com/) 进行下载（复制）。
+
+接下来的教程会以你的源码放在 `C:\godot` 路径下为前提进行说明。
+
+## 编译
+当前并不能通过 Windows 控制台（cmd.exe）来使用 Scons 对源码进行编译，这是因为编译需要用到的 Scons 和 Visual C++ 并不在当前的环境变量当中。
+
+因此，你需要启动 Visual Studio 命令提示符（command prompt）。因为它建立的环境满足使用 Scons 进行编译的条件。它们通常有下列相近的名称（对应你的 Visual Studio 版本）：
+- “Developer Command Prompt for VS2013”
+- “VS2013 x64 Native Tools Command Prompt”
+- “VS2013 x86 Native Tools Command Prompt”
+- “VS2013 x64 Cross Tools Command Prompt”
+- “VS2013 x86 Cross Tools Command Prompt”
+
+你至少能够在开始菜单中找到对应 Visual Studio 版本的 Developer Command Prompt。
+
+Visual Studio 似乎有时候没有创建上面提到的快捷键，这时候你可以使用搜索选项搜索以下位置：
+> Win 7:<br>
+> C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2015\Visual Studio Tools<br>
+> C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual Studio Tools<br>
+
+如果你已经找到 Developer Command ，现在你将可以编译32位版本的 Godot。如果你想要64位版本，你可能需要手动设置提示符。
+
+如果你没有找到上面提到的快捷键，章节 “提示符是如何工作的” 将会解释如何创建这些提示符。
+
+## 关于 Developer/Tools Command Prompts 和 Visual C++ 编译器
