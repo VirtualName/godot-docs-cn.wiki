@@ -41,7 +41,7 @@ Amd64 版本的 Pywin32 （如 “pywin32-220.win-amd64-py2.7.exe”）对应64�
 
 你至少能够在开始菜单中找到对应 Visual Studio 版本的 Developer Command Prompt。
 
-Visual Studio 似乎有时候没有创建上面提到的快捷键，这时候你可以使用搜索选项搜索以下位置：
+Visual Studio 也有可能没有创建上面提到的快捷方式，这时你可以使用搜索选项搜索以下位置：
 
 ```
 Win 7:
@@ -49,8 +49,16 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2015\Visual S
 C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual Studio Tools
 ```
 
-如果你已经找到 Developer Command ，现在你将可以编译32位版本的 Godot。如果你想要64位版本，你可能需要手动设置提示符。
+如果你已经找到 Developer Command ，现在你将可以编译32位版本的 Godot。如果你想要64位版本，则需要手动设置提示符。
 
-如果你没有找到上面提到的快捷键，章节 “提示符是如何工作的” 将会解释如何创建这些提示符。
+如果你没有找到上面提及的快捷方式，章节 “提示符是如何工作的” 将会阐述如何创建这些提示符。
 
 ### 关于 Developer/Tools Command Prompts 和 Visual C++ 编译器
+你需要了解少量关于控制台和编译器是如何工作的知识。
+
+你所安装的 Visual Studio 会自动把几种 Visual C++ 编译器给装好，他们或多或少看上去很像，但是每种 cl.exe（Visual C++ compiler）将会编译出不同版本的 Godot（32或64版本，不支持 ARM 编译器）。
+
+**Developer Command Prompt** 会使用32位的 C++ 编译器创建32位版本的 Godot。
+
+使用 **Native Tools** 提示符（上面提到的）时，则会用32位的 cl.exe 来编译32位版本 Godot（x86 Native Tools Command Prompt），用63位的 cl.exe 来编译64位版本 Godot（x64 Native Tools Command Prompt）。
+
