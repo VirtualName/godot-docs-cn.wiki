@@ -1,6 +1,6 @@
 ## 要求
 要编译 Windows 版本，需要用到以下软件：
-- Visual C++，[Visual Studio 社区版](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)（推荐），从最低2013版（12.0）到最高2015版（14.0）。**请确保阅读接下来安装 Visual Studio 的说明，否则您有可能需要重新运行/下载来进行安装。**
+- Visual C++，[Visual Studio 社区版](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)（推荐），从最低2013版（12.0）到最高2015版（14.0）。**请确保阅读接下来安装 Visual Studio 的说明，否则您有可能需要重新运行/下载来进行安装。
 - [Python 2.7+](https://www.python.org/downloads/) （3.0版本还未测试）。建议使用32位版本。
 - [Pywin32 Python Extension](https://sourceforge.net/projects/pywin32/files/pywin32/) 用于并行创建（能极大提高创建速度）。
 - [Scons](http://www.scons.org/) 创建系统。
@@ -42,9 +42,12 @@ Amd64 版本的 Pywin32 （如 “pywin32-220.win-amd64-py2.7.exe”）对应64�
 你至少能够在开始菜单中找到对应 Visual Studio 版本的 Developer Command Prompt。
 
 Visual Studio 似乎有时候没有创建上面提到的快捷键，这时候你可以使用搜索选项搜索以下位置：
-> Win 7:<br>
-> C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2015\Visual Studio Tools<br>
-> C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual Studio Tools<br>
+
+```
+Win 7:
+C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2015\Visual Studio Tools
+C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual Studio Tools
+```
 
 如果你已经找到 Developer Command ，现在你将可以编译32位版本的 Godot。如果你想要64位版本，你可能需要手动设置提示符。
 
