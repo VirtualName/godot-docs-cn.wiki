@@ -3,7 +3,7 @@
 - 编译
     - [[创建系统介绍|创建系统介绍]]
     - [[编译 Windows 版本]]
-        - [[要求|编译 Windows 版本#1_1]]
+        - [[要求|编译 Windows 版本#要求]]
         - [[设置 Scons|编译 Windows 版本#设置 scons]]
         - [[设置 Pywin32|编译 Windows 版本#设置 pywin32]]
         - [[Visual Studio 安装说明|编译 Windows 版本#visual studio 安装说明]]
