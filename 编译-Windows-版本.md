@@ -66,10 +66,14 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual S
 
 比如：
 - “VS2013 x64 Cross Tools Command Prompt” 会用32位版本的 cl.exe 编译出64位版本的应用。
-- “VS2013 x86 Cross Tools Command Prompt” 会用64位版本的 cl.exe 编译出32位版本的应用，这个在需要运行在32位版本 Windosws 时非常有用。
+- “VS2013 x86 Cross Tools Command Prompt” 会用64位版本的 cl.exe 编译出32位版本的应用，这个在程序需要运行在32位 Windosws 时非常有用。
 
 在64位版本的 Windows 上，你可以运行上面所有的命令符和编译器（cl.exe）,这是因为64位版本 Windows 可以运行32位版本的应用。32位版本的 Windows 不能运行64位程序，所以甚至 Visual Studio 安装程序都不会安装上面提到的部分命令符快捷方式。
 
 你需要选择 **Developer Console** 和正确的 **Tools Prompt** 来创建正确版本的 Godot。如果你不能确定 Cross Compile Prompts 是如何工作的，那么就只使用 Native Prompts。
 
-### Running SCons
+### 运行 SCons
+当你打开 **Developer Console/Tools Console Prompt** ，进入 Godot 引擎源码的根目录，并输入：
+```
+C:\godot> scons platform=windows
+```
