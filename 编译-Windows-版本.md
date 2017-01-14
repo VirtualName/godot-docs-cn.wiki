@@ -116,3 +116,19 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual S
 Name: VS2013 x86 Cross Tools Command Prompt
 Path: %comspec% /k ""C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat"" amd64_x86
 ```
+在你创建快捷方式后，鼠标选择快捷方式并右键属性，你可以在这里（“开始”栏）选择命令提示窗的起始路径。
+
+在 Visual Studio 或者 Visual C++ 的 Express 版本中，一些快捷方式（主要是64位编译器）不可用。所以在重建这些命令之前，请确定这些 cl.exe 可执行文件存在于以下位置中，这些文件是创建过程中真正需要的框架。
+```
+x86 (32bit) cl.exe
+C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\cl.exe
+
+x86 (32bit) cl.exe for crosscompiling to 64bit.
+C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\x86_amd64\cl.exe
+
+x64 (64bit) cl.exe
+C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\amd64\cl.exe
+
+x64 (64bit) cl.exe for crosscompiling to 32bit.
+C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\amd64_x86\cl.exe
+```
