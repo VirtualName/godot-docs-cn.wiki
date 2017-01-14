@@ -32,7 +32,7 @@ Amd64 版本的 Pywin32 （如 “pywin32-220.win-amd64-py2.7.exe”）对应64�
 ## 编译
 当前并不能通过 Windows 控制台（cmd.exe）来使用 Scons 对源码进行编译，这是因为编译需要用到的 Scons 和 Visual C++ 并不在当前的环境变量当中。
 
-因此，你需要启动 Visual Studio 命令提示符（command prompt）。因为它建立的环境满足使用 Scons 进行编译的条件。它们通常有下列相近的名称（对应你的 Visual Studio 版本）：
+因此，你需要启动 Visual Studio 命令提示窗（command prompt）。因为它建立的环境满足使用 Scons 进行编译的条件。它们通常有下列相近的名称（对应你的 Visual Studio 版本）：
 - “Developer Command Prompt for VS2013”
 - “VS2013 x64 Native Tools Command Prompt”
 - “VS2013 x86 Native Tools Command Prompt”
@@ -49,9 +49,9 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2015\Visual S
 C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual Studio Tools
 ```
 
-如果你已经找到 Developer Command ，现在你将可以编译32位版本的 Godot。如果你想要64位版本，则需要手动设置提示符。
+如果你已经找到 Developer Command ，现在你将可以编译32位版本的 Godot。如果你想要64位版本，则需要手动设置提示窗。
 
-如果你没有找到上面提及的快捷方式，章节 “提示符是如何工作的” 将会阐述如何创建这些提示符。
+如果你没有找到上面提及的快捷方式，章节 “提示窗是如何工作的” 将会阐述如何创建这些提示窗。
 
 ### 关于 Developer/Tools Command Prompts 和 Visual C++ 编译器
 你需要了解少量关于控制台和编译器是如何工作的知识。
@@ -68,7 +68,7 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual S
 - “VS2013 x64 Cross Tools Command Prompt” 会用32位版本的 cl.exe 编译出64位版本的应用。
 - “VS2013 x86 Cross Tools Command Prompt” 会用64位版本的 cl.exe 编译出32位版本的应用，这个在程序需要运行在32位 Windosws 时非常有用。
 
-在64位版本的 Windows 上，你可以运行上面所有的提示符和编译器（cl.exe）,这是因为64位版本 Windows 可以运行32位版本的应用。32位版本的 Windows 不能运行64位程序，所以甚至 Visual Studio 安装程序都不会安装上面提到的部分提示符快捷方式。
+在64位版本的 Windows 上，你可以运行上面所有的提示窗和编译器（cl.exe）,这是因为64位版本 Windows 可以运行32位版本的应用。32位版本的 Windows 不能运行64位程序，所以甚至 Visual Studio 安装程序都不会安装上面提到的部分提示窗快捷方式。
 
 你需要选择 **Developer Console** 和正确的 **Tools Prompt** 来创建正确版本的 Godot。如果你不能确定 Cross Compile Prompts 是如何工作的，那么就只使用 Native Prompts。
 
@@ -85,4 +85,34 @@ C:\godot> scons -j6 platform=windows
 
 如果进行顺利，编译结果将会被放在 `C:\godot\bin\`，文件名为 `godot.windows.tools.32.exe` 或者 `godot.windows.tools.64.exe`。Scons 会自动检测编译器版本创建对应版本的程序。
 
-### 提示符真正所做的事情
+### 提示窗真正所做的事情
+Visual Studio command prompts 仅仅是启动标准命令提示窗的快捷方式，并且在你可以操纵之前运行一个批处理文件。这个批处理文件是 **vcvarsall.bat** 并且它会设置好环境变量，包括 PATH 变量，因此能够正确地运行对应版本的编译器。Developer Command Prompt 启动另一个叫做 **VsDevCmd.bat** 的文件，但 Godot/SCons 不需要这个文件以外的其它工具。
+
+当你在用 VS2013 或者 VS2015 时，你也许需要手动创建快捷方式，可以使用下面的文件夹，或者把它们放在桌面或任务栏：
+```
+C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2015\Visual Studio Tools
+C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual Studio Tools
+```
+
+使用 `右键/新建/快捷方式` 在你希望的路径下创建快捷方式。
+
+然后复制下面对应你所需工具的命令，并将他们填入快捷方式创建引导界面的 “路径” 和 “名称” 项中。如果需要，可以把路径固定到批处理文件。
+- VS2013 在 “Microsoft Visual Studio 12.0” 文件夹中。
+- VS2015 在 “Microsoft Visual Studio 14.0” 文件夹中。
+- 以此类推。
+```
+名称: Developer Command Prompt for VS2013
+路径: %comspec% /k ""C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\VsDevCmd.bat""
+
+名称: VS2013 x64 Cross Tools Command Prompt
+路径: %comspec% /k ""C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat"" x86_amd64
+
+名称: VS2013 x64 Native Tools Command Prompt
+路径: %comspec% /k ""C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat"" amd64
+
+名称: VS2013 x86 Native Tools Command Prompt
+路径: %comspec% /k ""C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat"" x86
+
+Name: VS2013 x86 Cross Tools Command Prompt
+Path: %comspec% /k ""C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat"" amd64_x86
+```
