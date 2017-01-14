@@ -113,8 +113,8 @@ C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2013\Visual S
 名称: VS2013 x86 Native Tools Command Prompt
 路径: %comspec% /k ""C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat"" x86
 
-Name: VS2013 x86 Cross Tools Command Prompt
-Path: %comspec% /k ""C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat"" amd64_x86
+名称: VS2013 x86 Cross Tools Command Prompt
+路径: %comspec% /k ""C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat"" amd64_x86
 ```
 在你创建快捷方式后，鼠标选择快捷方式并右键属性，你可以在这里（“开始”栏）选择命令提示窗的起始路径。
 
@@ -131,4 +131,37 @@ C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\amd64\cl.exe
 
 x64 (64bit) cl.exe for crosscompiling to 32bit.
 C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\amd64_x86\cl.exe
+```
+
+也许你会想知道这些快捷方式到底在做些什么工作，他们实际上是执行了标准的带 /k 选项的 cmd.exe 程序，并且使用该程序运行一个批处理文件...
+```
+%comspec% - cmd.exe 的路径
+\k - 保持命令提示窗不关闭的选项
+剩余 - 通过 cmd.exe 执行的命令
+
+cmd.exe \k(带了这个选项能保持 cmd.exe 在执行完命令后不关闭) ""runme.bat"" （运行这个程序）
+```
+
+### 如何自动创建 Godot
+如果你想仅仅通过一个批处理文件来完成运行编译或者只是想运行在普通的 Windows Command Prompt 中，你需要下面的命令：
+```
+"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" x86
+```
+并带上以下参数之一：
+- x86 (用32位 cl.exe 编译 32位版本)
+- amd64 (用64位 cl.exe 编译 64位版本)
+- x86_amd64 (用32位 cl.exe 编译 64位版本)
+- amd64_x86 (用64位 cl.exe 编译 32位版本)
+
+之后可以运行 Scons：
+```
+scons platform=windows
+```
+或者你可以把所有工作放在一起做：
+```
+32位版本 Godot
+"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" x86 && scons platform=windows
+
+64位版本 Godot
+"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64 && scons platform=windows
 ```
